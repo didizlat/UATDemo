@@ -1,0 +1,127 @@
+{
+  "login": {
+    "description": "Authenticate user with username and password",
+    "parameters": ["username", "password"],
+    "actions": [
+      {"action": "navigate", "url": "/login"},
+      {"action": "type", "selector": "[data-testid='username-input']", "param": "username"},
+      {"action": "type", "selector": "[data-testid='password-input']", "param": "password"},
+      {"action": "click", "selector": "[data-testid='login-button']"},
+      {"action": "wait", "condition": "url_contains", "value": "/dashboard"}
+    ]
+  },
+  "logout": {
+    "description": "Log out current user",
+    "parameters": [],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='user-menu']"},
+      {"action": "click", "selector": "[data-testid='logout-button']"},
+      {"action": "wait", "condition": "url_contains", "value": "/login"}
+    ]
+  },
+  "navigate_to_alert_queue": {
+    "description": "Navigate to the alert queue page",
+    "parameters": [],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='nav-alerts']"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='alert-queue-table']"}
+    ]
+  },
+  "search_alerts": {
+    "description": "Search for alerts using a query",
+    "parameters": ["query"],
+    "actions": [
+      {"action": "type", "selector": "[data-testid='alert-search']", "param": "query"},
+      {"action": "click", "selector": "[data-testid='search-button']"},
+      {"action": "wait", "condition": "network_idle"}
+    ]
+  },
+  "open_alert": {
+    "description": "Open a specific alert by ID",
+    "parameters": ["alert_id"],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='alert-id']:has-text('{alert_id}')"},
+      {"action": "wait", "condition": "url_contains", "value": "/alert/"}
+    ]
+  },
+  "add_note_to_alert": {
+    "description": "Add a note to the current alert",
+    "parameters": ["note_text"],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='add-note-button']"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='note-input']"},
+      {"action": "type", "selector": "[data-testid='note-input']", "param": "note_text"},
+      {"action": "click", "selector": "[data-testid='save-note-button']"},
+      {"action": "wait", "condition": "network_idle"}
+    ]
+  },
+  "escalate_alert": {
+    "description": "Escalate the current alert",
+    "parameters": ["reason"],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='escalate-button']"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='escalation-modal']"},
+      {"action": "type", "selector": "[data-testid='escalation-reason']", "param": "reason"},
+      {"action": "click", "selector": "[data-testid='confirm-escalation']"},
+      {"action": "wait", "condition": "network_idle"}
+    ]
+  },
+  "close_alert": {
+    "description": "Close the current alert with a disposition",
+    "parameters": ["disposition", "notes"],
+    "actions": [
+      {"action": "select", "selector": "[data-testid='disposition-dropdown']", "param": "disposition"},
+      {"action": "type", "selector": "[data-testid='closing-notes']", "param": "notes"},
+      {"action": "click", "selector": "[data-testid='close-alert-button']"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='confirmation-modal']"},
+      {"action": "click", "selector": "[data-testid='confirm-action-button']"},
+      {"action": "wait", "condition": "network_idle"}
+    ]
+  },
+  "navigate_to_customer": {
+    "description": "Navigate to customer profile from alert",
+    "parameters": [],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='customer-profile-link']"},
+      {"action": "wait", "condition": "url_contains", "value": "/customer/"}
+    ]
+  },
+  "initiate_sar_filing": {
+    "description": "Start SAR filing process from alert",
+    "parameters": [],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='file-sar-button']"},
+      {"action": "wait", "condition": "url_contains", "value": "/sar/"}
+    ]
+  },
+  "fill_sar_narrative": {
+    "description": "Fill in SAR narrative",
+    "parameters": ["narrative"],
+    "actions": [
+      {"action": "type", "selector": "[data-testid='narrative-text']", "param": "narrative"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='char-count']"}
+    ]
+  },
+  "submit_sar_for_review": {
+    "description": "Submit SAR for review",
+    "parameters": [],
+    "actions": [
+      {"action": "click", "selector": "[data-testid='submit-for-review']"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='sar-confirmation-modal']"},
+      {"action": "click", "selector": "[data-testid='confirm-sar-action']"},
+      {"action": "wait", "condition": "network_idle"}
+    ]
+  },
+  "generate_report": {
+    "description": "Generate a report",
+    "parameters": ["report_type", "date_from", "date_to"],
+    "actions": [
+      {"action": "navigate", "url": "/reports"},
+      {"action": "select", "selector": "[data-testid='report-type-select']", "param": "report_type"},
+      {"action": "type", "selector": "[data-testid='report-date-from']", "param": "date_from"},
+      {"action": "type", "selector": "[data-testid='report-date-to']", "param": "date_to"},
+      {"action": "click", "selector": "[data-testid='generate-report']"},
+      {"action": "wait", "condition": "element_visible", "value": "[data-testid='report-results']"}
+    ]
+  }
+}

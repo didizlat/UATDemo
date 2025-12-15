@@ -1,0 +1,50 @@
+# UAT Automation Framework Configuration
+# Copy this file to config/settings.yaml and update with your values
+
+# JIRA Configuration
+jira:
+  base_url: "https://your-domain.atlassian.net"  # Or your JIRA Data Center URL
+  username: ""  # Email for Cloud, username for Data Center
+  api_token: ""  # API token or PAT (prefer using JIRA_API_TOKEN env var)
+  project_key: "FCC"
+  is_cloud: true
+  custom_fields:
+    preconditions: "customfield_10100"
+    test_steps: "customfield_10101"
+    expected_results: "customfield_10102"
+    test_data: "customfield_10103"
+    environment: "customfield_10104"
+
+# OpenAI Configuration
+openai:
+  api_key: ""  # Prefer using OPENAI_API_KEY env var
+  model: "gpt-4-turbo"
+  temperature: 0.1
+  max_tokens: 4096
+
+# Browser Automation Configuration
+browser:
+  headless: true
+  slow_mo: 0  # Milliseconds to slow down actions (useful for debugging)
+  default_timeout: 30000  # Default timeout in milliseconds
+  viewport_width: 1920
+  viewport_height: 1080
+  record_video: true
+  record_trace: true
+
+# Evidence Collection Configuration
+evidence:
+  evidence_dir: "./evidence"
+  log_dir: "./logs"
+  redact_pii: true
+  use_ocr: true
+  screenshot_on_failure: true
+  screenshot_on_success: true
+
+# General Configuration
+environment: "uat"  # dev, qa, uat, staging, prod
+base_url: "https://uat.fcc-tool.internal"
+
+# Path to capability library and selector registry
+capability_library_path: "config/capability_library.json"
+selector_registry_path: "config/selector_registry.json"

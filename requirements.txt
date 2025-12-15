@@ -1,0 +1,38 @@
+# UAT Automation Framework Dependencies
+# Core browser automation
+playwright>=1.40.0
+
+# HTTP client for JIRA integration
+requests>=2.31.0
+
+# AI/LLM integration
+openai>=1.6.0
+
+# Schema validation
+jsonschema>=4.20.0
+
+# Data validation and settings
+pydantic>=2.5.0
+
+# Configuration management
+PyYAML>=6.0.1
+
+# Image processing for evidence redaction
+Pillow>=10.1.0
+
+# OCR for PII detection in screenshots
+pytesseract>=0.3.10
+
+# Structured logging
+structlog>=23.2.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# Async HTTP client
+aiohttp>=3.9.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-playwright>=0.4.0
