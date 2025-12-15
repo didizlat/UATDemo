@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  uat-automation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: uat-automation
+    environment:
+      - JIRA_URL=${JIRA_URL}
+      - JIRA_USERNAME=${JIRA_USERNAME}
+      - JIRA_API_TOKEN=${JIRA_API_TOKEN}
+      - JIRA_PROJECT_KEY=${JIRA_PROJECT_KEY:-FCC}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4-turbo}
+      - APP_BASE_URL=${APP_BASE_URL}
+      - UAT_ENVIRONMENT=${UAT_ENVIRONMENT:-uat}
+      - BROWSER_HEADLESS=${BROWSER_HEADLESS:-true}
+    volumes:
+      - ./evidence:/app/evidence
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    networks:
+      - uat-network
+
+networks:
+  uat-network:
+    driver: bridge

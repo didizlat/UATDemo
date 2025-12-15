@@ -1,0 +1,208 @@
+{
+  "login_page": {
+    "username_input": {
+      "strategy": "data-testid",
+      "value": "username-input",
+      "fallbacks": [
+        {"strategy": "id", "value": "username"},
+        {"strategy": "name", "value": "username"}
+      ]
+    },
+    "password_input": {
+      "strategy": "data-testid",
+      "value": "password-input",
+      "fallbacks": [
+        {"strategy": "id", "value": "password"},
+        {"strategy": "name", "value": "password"}
+      ]
+    },
+    "login_button": {
+      "strategy": "data-testid",
+      "value": "login-button",
+      "fallbacks": [
+        {"strategy": "text", "value": "Sign In"},
+        {"strategy": "css", "value": "button[type='submit']"}
+      ]
+    },
+    "error_message": {
+      "strategy": "data-testid",
+      "value": "login-error",
+      "fallbacks": [
+        {"strategy": "css", "value": ".error-message"},
+        {"strategy": "role", "value": "alert"}
+      ]
+    }
+  },
+  "navigation": {
+    "alerts_link": {
+      "strategy": "data-testid",
+      "value": "nav-alerts",
+      "fallbacks": [
+        {"strategy": "text", "value": "Alerts"},
+        {"strategy": "aria-label", "value": "Alert Queue"}
+      ]
+    },
+    "customers_link": {
+      "strategy": "data-testid",
+      "value": "nav-customers",
+      "fallbacks": [
+        {"strategy": "text", "value": "Customers"}
+      ]
+    },
+    "reports_link": {
+      "strategy": "data-testid",
+      "value": "nav-reports",
+      "fallbacks": [
+        {"strategy": "text", "value": "Reports"}
+      ]
+    },
+    "sar_link": {
+      "strategy": "data-testid",
+      "value": "nav-sar",
+      "fallbacks": [
+        {"strategy": "text", "value": "SAR Filing"}
+      ]
+    },
+    "user_menu": {
+      "strategy": "data-testid",
+      "value": "user-menu",
+      "fallbacks": [
+        {"strategy": "aria-label", "value": "User menu"}
+      ]
+    }
+  },
+  "alert_queue": {
+    "table": {
+      "strategy": "data-testid",
+      "value": "alert-queue-table"
+    },
+    "search_input": {
+      "strategy": "data-testid",
+      "value": "alert-search"
+    },
+    "status_filter": {
+      "strategy": "data-testid",
+      "value": "status-filter"
+    },
+    "refresh_button": {
+      "strategy": "data-testid",
+      "value": "refresh-queue"
+    },
+    "alert_row": {
+      "strategy": "css",
+      "value": "[data-testid='alert-row']"
+    }
+  },
+  "alert_detail": {
+    "header": {
+      "strategy": "data-testid",
+      "value": "alert-header"
+    },
+    "status_badge": {
+      "strategy": "data-testid",
+      "value": "alert-status-badge"
+    },
+    "risk_score": {
+      "strategy": "data-testid",
+      "value": "risk-score-display"
+    },
+    "add_note_button": {
+      "strategy": "data-testid",
+      "value": "add-note-button"
+    },
+    "note_input": {
+      "strategy": "data-testid",
+      "value": "note-input"
+    },
+    "save_note_button": {
+      "strategy": "data-testid",
+      "value": "save-note-button"
+    },
+    "escalate_button": {
+      "strategy": "data-testid",
+      "value": "escalate-button"
+    },
+    "close_button": {
+      "strategy": "data-testid",
+      "value": "close-alert-button"
+    },
+    "disposition_dropdown": {
+      "strategy": "data-testid",
+      "value": "disposition-dropdown"
+    }
+  },
+  "customer_profile": {
+    "header": {
+      "strategy": "data-testid",
+      "value": "customer-header"
+    },
+    "customer_id": {
+      "strategy": "data-testid",
+      "value": "customer-id"
+    },
+    "risk_rating": {
+      "strategy": "data-testid",
+      "value": "customer-risk-rating"
+    },
+    "accounts_table": {
+      "strategy": "data-testid",
+      "value": "accounts-table"
+    },
+    "transactions_table": {
+      "strategy": "data-testid",
+      "value": "transactions-table"
+    }
+  },
+  "sar_filing": {
+    "header": {
+      "strategy": "data-testid",
+      "value": "sar-header"
+    },
+    "filing_type": {
+      "strategy": "data-testid",
+      "value": "filing-type"
+    },
+    "narrative_textarea": {
+      "strategy": "data-testid",
+      "value": "narrative-text"
+    },
+    "submit_button": {
+      "strategy": "data-testid",
+      "value": "submit-for-review"
+    },
+    "save_draft_button": {
+      "strategy": "data-testid",
+      "value": "save-sar-draft"
+    }
+  },
+  "common": {
+    "loading_spinner": {
+      "strategy": "data-testid",
+      "value": "loading-spinner",
+      "fallbacks": [
+        {"strategy": "css", "value": ".loading"},
+        {"strategy": "role", "value": "progressbar"}
+      ]
+    },
+    "confirmation_modal": {
+      "strategy": "data-testid",
+      "value": "confirmation-modal"
+    },
+    "confirm_button": {
+      "strategy": "data-testid",
+      "value": "confirm-action-button"
+    },
+    "cancel_button": {
+      "strategy": "data-testid",
+      "value": "cancel-action-button"
+    },
+    "toast_success": {
+      "strategy": "css",
+      "value": ".toast-success"
+    },
+    "toast_error": {
+      "strategy": "css",
+      "value": ".toast-error"
+    }
+  }
+}
